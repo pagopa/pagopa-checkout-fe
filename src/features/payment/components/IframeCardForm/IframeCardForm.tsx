@@ -404,15 +404,9 @@ export default function IframeCardForm(props: Props) {
           }}
           maxWidth="sm"
           hideIcon={true}
+          title={t("pspUnavailable.title")}
+          titleId="pspNotFoundTitleId"
         >
-          <Typography
-            variant="h6"
-            component={"div"}
-            sx={{ pb: 2 }}
-            id="pspNotFoundTitleId"
-          >
-            {t("pspUnavailable.title")}
-          </Typography>
           <Typography
             variant="body1"
             component={"div"}

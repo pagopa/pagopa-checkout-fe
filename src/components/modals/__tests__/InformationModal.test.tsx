@@ -19,8 +19,13 @@ jest.mock("@mui/material", () => {
           {children}
         </div>
       ) : null,
-    DialogTitle: ({ children, sx }: any) => (
-      <div data-testid="dialog-title" style={{ ...sx }}>
+    DialogTitle: ({ children, sx, id, component }: any) => (
+      <div
+        data-testid="dialog-title"
+        data-component={component}
+        id={id}
+        style={{ ...sx }}
+      >
         {children}
       </div>
     ),
@@ -168,8 +173,30 @@ describe("InformationModal Component", () => {
     );
 
     // Check if the title has the correct ID
-    const titleElement = screen.getByTestId("typography-component");
+    const titleElement = screen.getByTestId("dialog-title");
     expect(titleElement).toHaveAttribute("id", "custom-title-id");
+  });
+
+  it("renders the title text directly inside an h2 DialogTitle", () => {
+    render(
+      <InformationModal open={true} onClose={mockOnClose} title="Modal Title">
+        <div>Test Content</div>
+      </InformationModal>
+    );
+
+    const titleElement = screen.getByTestId("dialog-title");
+    expect(titleElement).toHaveAttribute("data-component", "h2");
+    expect(titleElement).toHaveTextContent("Modal Title");
+  });
+
+  it("does not render an empty DialogTitle when title is not provided", () => {
+    render(
+      <InformationModal open={true} onClose={mockOnClose}>
+        <div>Test Content</div>
+      </InformationModal>
+    );
+
+    expect(screen.queryByTestId("dialog-title")).not.toBeInTheDocument();
   });
 
   it("applies custom style when provided", () => {

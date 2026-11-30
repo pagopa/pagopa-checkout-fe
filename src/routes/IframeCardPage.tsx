@@ -1,8 +1,7 @@
 import { Box, Button, Typography } from "@mui/material";
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { t } from "i18next";
-import { Trans } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import PageContainer from "../components/PageContent/PageContainer";
 import IframeCardForm from "../features/payment/components/IframeCardForm/IframeCardForm";
 import {
@@ -20,6 +19,7 @@ import InformationModal from "../components/modals/InformationModal";
 import { CheckoutRoutes } from "./models/routeModel";
 
 export default function IFrameCardPage() {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [loading] = React.useState(false);
   const [cvvModalOpen, setCvvModalOpen] = React.useState(false);
@@ -61,15 +61,8 @@ export default function IFrameCardPage() {
         onClose={handleClose}
         maxWidth="sm"
         hideIcon={true}
+        title={t("iframeCardPage.modalTitle")}
       >
-        <Typography
-          data-testid="modalTitle"
-          variant="h6"
-          component={"div"}
-          sx={{ pb: 2 }}
-        >
-          {t("iframeCardPage.modalTitle")}
-        </Typography>
         <Box sx={{ mt: -1 }}>
           <Typography
             variant="body1"

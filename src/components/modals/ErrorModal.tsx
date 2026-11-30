@@ -161,6 +161,7 @@ function ErrorModal(props: {
       open={props.open}
       onClose={props.onClose}
       aria-live="assertive"
+      aria-labelledby={props.titleId}
     >
       <DialogTitle
         id={props.titleId}
