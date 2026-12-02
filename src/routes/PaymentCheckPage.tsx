@@ -26,6 +26,7 @@ import { FormButtons } from "../components/FormButtons/FormButtons";
 import { CancelPayment } from "../components/modals/CancelPayment";
 import ErrorModal from "../components/modals/ErrorModal";
 import InformationModal from "../components/modals/InformationModal";
+import { PspNotFoundModal } from "../components/modals/PspNotFoundModal";
 import PageContainer from "../components/PageContent/PageContainer";
 import ClickableFieldContainer from "../components/TextFormField/ClickableFieldContainer";
 import FieldContainer from "../components/TextFormField/FieldContainer";
@@ -558,38 +559,13 @@ export default function PaymentCheckPage() {
         />
       )}
       {!!pspNotFoundModal && (
-        <InformationModal
+        <PspNotFoundModal
           open={pspNotFoundModal}
           onClose={() => {
             setPspNotFoundModalOpen(false);
             navigate(`/${CheckoutRoutes.SCEGLI_METODO}`, { replace: true });
           }}
-          maxWidth="sm"
-          hideIcon={true}
-          title={t("pspUnavailable.title")}
-          titleId="pspNotFoundTitleId"
-        >
-          <Typography
-            variant="body1"
-            component={"div"}
-            sx={{ whiteSpace: "pre-line" }}
-            id="pspNotFoundBodyId"
-          >
-            {t("pspUnavailable.body")}
-          </Typography>
-          <Box display="flex" justifyContent="flex-end" sx={{ mt: 3 }}>
-            <Button
-              variant="contained"
-              onClick={() => {
-                setPspNotFoundModalOpen(false);
-                navigate(`/${CheckoutRoutes.SCEGLI_METODO}`, { replace: true });
-              }}
-              id="pspNotFoundCtaId"
-            >
-              {t("pspUnavailable.cta.primary")}
-            </Button>
-          </Box>
-        </InformationModal>
+        />
       )}
     </PageContainer>
   );

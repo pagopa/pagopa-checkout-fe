@@ -5,9 +5,7 @@ import { useNavigate } from "react-router-dom";
 import * as O from "fp-ts/Option";
 import * as E from "fp-ts/Either";
 import { pipe } from "fp-ts/function";
-import { Typography, Button } from "@mui/material";
-import { t } from "i18next";
-import InformationModal from "../components/modals/InformationModal";
+import { PspNotFoundModal } from "../components/modals/PspNotFoundModal";
 import { setThreshold } from "../redux/slices/threshold";
 import ErrorModal from "../components/modals/ErrorModal";
 import PageContainer from "../components/PageContent/PageContainer";
@@ -171,38 +169,13 @@ export default function InputCardPage() {
         />
       )}
       {!!pspNotFoundModal && (
-        <InformationModal
+        <PspNotFoundModal
           open={pspNotFoundModal}
           onClose={() => {
             setPspNotFoundModalOpen(false);
             navigate(`/${CheckoutRoutes.SCEGLI_METODO}`, { replace: true });
           }}
-          maxWidth="sm"
-          hideIcon={true}
-          title={t("pspUnavailable.title")}
-          titleId="pspNotFoundTitleId"
-        >
-          <Typography
-            variant="body1"
-            component={"div"}
-            sx={{ whiteSpace: "pre-line" }}
-            id="pspNotFoundBodyId"
-          >
-            {t("pspUnavailable.body")}
-          </Typography>
-          <Box display="flex" justifyContent="flex-end" sx={{ mt: 3 }}>
-            <Button
-              variant="contained"
-              onClick={() => {
-                setPspNotFoundModalOpen(false);
-                navigate(`/${CheckoutRoutes.SCEGLI_METODO}`, { replace: true });
-              }}
-              id="pspNotFoundCtaId"
-            >
-              {t("pspUnavailable.cta.primary")}
-            </Button>
-          </Box>
-        </InformationModal>
+        />
       )}
     </PageContainer>
   );
