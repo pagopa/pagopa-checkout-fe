@@ -318,10 +318,8 @@ export default function DonationPage() {
         onClose={() => setModalOpen(false)}
         maxWidth="sm"
         hideIcon={true}
+        title={t("donationPage.modalTitle")}
       >
-        <Typography variant="h6" component={"div"} sx={{ pb: 2 }}>
-          {t("donationPage.modalTitle")}
-        </Typography>
         <Typography variant="body1" component={"div"}>
           {`${t("donationPage.openSection")} `}
           <Typography

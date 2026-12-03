@@ -26,6 +26,7 @@ import { FormButtons } from "../components/FormButtons/FormButtons";
 import { CancelPayment } from "../components/modals/CancelPayment";
 import ErrorModal from "../components/modals/ErrorModal";
 import InformationModal from "../components/modals/InformationModal";
+import { PspNotFoundModal } from "../components/modals/PspNotFoundModal";
 import PageContainer from "../components/PageContent/PageContainer";
 import ClickableFieldContainer from "../components/TextFormField/ClickableFieldContainer";
 import FieldContainer from "../components/TextFormField/FieldContainer";
@@ -508,6 +509,7 @@ export default function PaymentCheckPage() {
         onClose={() => setModalOpen(false)}
         maxWidth="sm"
         title={t("paymentCheckPage.modal.title")}
+        titleSx={{ pt: 4, pb: 6 }}
         hideIcon={true}
       >
         <Typography
@@ -558,44 +560,13 @@ export default function PaymentCheckPage() {
         />
       )}
       {!!pspNotFoundModal && (
-        <InformationModal
+        <PspNotFoundModal
           open={pspNotFoundModal}
           onClose={() => {
             setPspNotFoundModalOpen(false);
             navigate(`/${CheckoutRoutes.SCEGLI_METODO}`, { replace: true });
           }}
-          maxWidth="sm"
-          hideIcon={true}
-        >
-          <Typography
-            variant="h6"
-            component={"div"}
-            sx={{ pb: 2 }}
-            id="pspNotFoundTitleId"
-          >
-            {t("pspUnavailable.title")}
-          </Typography>
-          <Typography
-            variant="body1"
-            component={"div"}
-            sx={{ whiteSpace: "pre-line" }}
-            id="pspNotFoundBodyId"
-          >
-            {t("pspUnavailable.body")}
-          </Typography>
-          <Box display="flex" justifyContent="flex-end" sx={{ mt: 3 }}>
-            <Button
-              variant="contained"
-              onClick={() => {
-                setPspNotFoundModalOpen(false);
-                navigate(`/${CheckoutRoutes.SCEGLI_METODO}`, { replace: true });
-              }}
-              id="pspNotFoundCtaId"
-            >
-              {t("pspUnavailable.cta.primary")}
-            </Button>
-          </Box>
-        </InformationModal>
+        />
       )}
     </PageContainer>
   );

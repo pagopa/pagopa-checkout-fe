@@ -1,13 +1,7 @@
 /* eslint-disable functional/immutable-data */
 /* eslint-disable @typescript-eslint/ban-types */
 import CloseIcon from "@mui/icons-material/Close";
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  Typography,
-  useTheme,
-} from "@mui/material";
+import { Dialog, DialogContent, DialogTitle, useTheme } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import React from "react";
 import { useTranslation } from "react-i18next";
@@ -21,7 +15,8 @@ function InformationModal(props: {
   style?: React.CSSProperties;
   maxWidth?: "xs" | "sm" | "lg";
   titleId?: string;
-  title?: string;
+  title?: React.ReactNode;
+  titleSx?: { pt?: number; pb?: number };
   ctaId?: string;
   bodyId?: string;
 }) {
@@ -43,33 +38,32 @@ function InformationModal(props: {
       fullWidth
       open={props.open}
       onClose={props.onClose}
+      aria-labelledby={props.titleId}
     >
-      <DialogTitle sx={{ m: 0, p: 4 }}>
-        {props.title && (
-          <Typography
-            id={props.titleId}
-            variant="h6"
-            component={"div"}
-            sx={{ mb: 2 }}
-          >
-            {props.title}
-          </Typography>
-        )}
-        {!props.hideIcon && (
-          <IconButton
-            aria-label={t("ariaLabels.close")}
-            onClick={() => props.onClose()}
-            sx={{
-              position: "absolute",
-              right: 8,
-              top: 8,
-              color: "action.active",
-            }}
-          >
-            <CloseIcon />
-          </IconButton>
-        )}
-      </DialogTitle>
+      {!props.hideIcon && (
+        <IconButton
+          aria-label={t("ariaLabels.close")}
+          onClick={() => props.onClose()}
+          sx={{
+            position: "absolute",
+            right: 8,
+            top: 8,
+            color: "action.active",
+          }}
+        >
+          <CloseIcon />
+        </IconButton>
+      )}
+      {props.title && (
+        <DialogTitle
+          id={props.titleId}
+          variant="h6"
+          component="h2"
+          sx={{ m: 0, px: 4, pt: 8, pb: 2, ...props.titleSx }}
+        >
+          {props.title}
+        </DialogTitle>
+      )}
       <DialogContent sx={{ p: 4 }}>{props.children}</DialogContent>
     </Dialog>
   );

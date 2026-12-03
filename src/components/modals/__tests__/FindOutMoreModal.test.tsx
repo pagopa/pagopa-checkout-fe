@@ -34,13 +34,14 @@ jest.mock("react-i18next", () => ({
 
 jest.mock("../InformationModal", () => ({
   __esModule: true,
-  default: ({ children, open, maxWidth, hideIcon }: any) =>
+  default: ({ children, open, maxWidth, hideIcon, title }: any) =>
     open ? (
       <div
         data-testid="information-modal"
         data-maxwidth={maxWidth}
         data-hideicon={hideIcon}
       >
+        <h2>{title}</h2>
         {children}
       </div>
     ) : null,

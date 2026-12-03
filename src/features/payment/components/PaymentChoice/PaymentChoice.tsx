@@ -5,7 +5,6 @@ import { v4 as uuidV4 } from "uuid";
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import {
   Typography,
-  Button,
   InputAdornment,
   IconButton,
   Stack,
@@ -25,7 +24,7 @@ import { PaymentMethodFilter } from "utils/PaymentMethodFilterUtil";
 import { ButtonNaked } from "@pagopa/mui-italia";
 import { getMethodDescriptionForCurrentLanguage } from "../../../../utils/paymentMethods/paymentMethodsHelper";
 import TextFormField from "../../../../components/TextFormField/TextFormField";
-import InformationModal from "../../../../components/modals/InformationModal";
+import { PspNotFoundModal } from "../../../../components/modals/PspNotFoundModal";
 import ErrorModal from "../../../../components/modals/ErrorModal";
 import CheckoutLoader from "../../../../components/PageContent/CheckoutLoader";
 import ClickableFieldContainer from "../../../../components/TextFormField/ClickableFieldContainer";
@@ -476,42 +475,12 @@ export function PaymentChoice(props: {
         />
       )}
       {!!pspNotFoundModal && (
-        <InformationModal
+        <PspNotFoundModal
           open={pspNotFoundModal}
           onClose={() => {
             setPspNotFoundModalOpen(false);
           }}
-          maxWidth="sm"
-          hideIcon={true}
-        >
-          <Typography
-            variant="h6"
-            component={"div"}
-            sx={{ pb: 2 }}
-            id="pspNotFoundTitleId"
-          >
-            {t("pspUnavailable.title")}
-          </Typography>
-          <Typography
-            variant="body1"
-            component={"div"}
-            sx={{ whiteSpace: "pre-line" }}
-            id="pspNotFoundBodyId"
-          >
-            {t("pspUnavailable.body")}
-          </Typography>
-          <Box display="flex" justifyContent="flex-end" sx={{ mt: 3 }}>
-            <Button
-              variant="contained"
-              onClick={() => {
-                setPspNotFoundModalOpen(false);
-              }}
-              id="pspNotFoundCtaId"
-            >
-              {t("pspUnavailable.cta.primary")}
-            </Button>
-          </Box>
-        </InformationModal>
+        />
       )}
     </>
   );

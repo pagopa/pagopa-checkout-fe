@@ -250,7 +250,12 @@ describe("IFrameCardPage", () => {
     const helpLink = screen.getByTestId("helpLink");
     fireEvent.click(helpLink);
 
-    expect(screen.getByTestId("modalTitle")).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: "iframeCardPage.modalTitle",
+      })
+    ).toBeInTheDocument();
   });
 
   test("when close button is clicked modal closes", async () => {
@@ -265,7 +270,12 @@ describe("IFrameCardPage", () => {
     fireEvent.click(screen.getByTestId("closeButton"));
 
     await waitFor(() =>
-      expect(screen.queryByTestId("modalTitle")).not.toBeInTheDocument()
+      expect(
+        screen.queryByRole("heading", {
+          level: 2,
+          name: "iframeCardPage.modalTitle",
+        })
+      ).not.toBeInTheDocument()
     );
   });
 });
