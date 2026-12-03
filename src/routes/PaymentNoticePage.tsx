@@ -116,6 +116,7 @@ export default function PaymentNoticePage() {
 
         <InformationModal
           title={t("paymentNoticePage.exampleModalTitle")}
+          titleSx={{ pt: 4, pb: 6 }}
           open={modalOpen}
           onClose={() => {
             setModalOpen(false);

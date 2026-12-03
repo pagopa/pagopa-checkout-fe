@@ -24,6 +24,7 @@ jest.mock("@mui/material", () => {
         data-testid="dialog-title"
         data-component={component}
         id={id}
+        data-sx={JSON.stringify(sx)}
         style={{ ...sx }}
       >
         {children}
@@ -187,6 +188,29 @@ describe("InformationModal Component", () => {
     const titleElement = screen.getByTestId("dialog-title");
     expect(titleElement).toHaveAttribute("data-component", "h2");
     expect(titleElement).toHaveTextContent("Modal Title");
+  });
+
+  it("uses the default title spacing and allows overriding it", () => {
+    const getTitleSx = () =>
+      JSON.parse(screen.getByTestId("dialog-title").getAttribute("data-sx")!);
+    const { rerender } = render(
+      <InformationModal open={true} onClose={mockOnClose} title="Modal Title">
+        <div>Test Content</div>
+      </InformationModal>
+    );
+    expect(getTitleSx()).toEqual({ m: 0, px: 4, pt: 8, pb: 2 });
+
+    rerender(
+      <InformationModal
+        open={true}
+        onClose={mockOnClose}
+        title="Modal Title"
+        titleSx={{ pt: 4, pb: 6 }}
+      >
+        <div>Test Content</div>
+      </InformationModal>
+    );
+    expect(getTitleSx()).toEqual({ m: 0, px: 4, pt: 4, pb: 6 });
   });
 
   it("does not render an empty DialogTitle when title is not provided", () => {

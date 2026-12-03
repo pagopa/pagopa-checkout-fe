@@ -509,6 +509,7 @@ export default function PaymentCheckPage() {
         onClose={() => setModalOpen(false)}
         maxWidth="sm"
         title={t("paymentCheckPage.modal.title")}
+        titleSx={{ pt: 4, pb: 6 }}
         hideIcon={true}
       >
         <Typography

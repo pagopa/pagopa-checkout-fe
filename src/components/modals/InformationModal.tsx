@@ -16,6 +16,7 @@ function InformationModal(props: {
   maxWidth?: "xs" | "sm" | "lg";
   titleId?: string;
   title?: React.ReactNode;
+  titleSx?: { pt?: number; pb?: number };
   ctaId?: string;
   bodyId?: string;
 }) {
@@ -58,7 +59,7 @@ function InformationModal(props: {
           id={props.titleId}
           variant="h6"
           component="h2"
-          sx={{ m: 0, p: 4, pb: 2 }}
+          sx={{ m: 0, px: 4, pt: 8, pb: 2, ...props.titleSx }}
         >
           {props.title}
         </DialogTitle>
