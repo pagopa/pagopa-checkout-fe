@@ -10,12 +10,14 @@ export function ScheduledMaintenanceBanner() {
       <Box
         component="div"
         sx={{
-          "@media (max-width: 1024px)": {
-            whiteSpace: "normal",
-          },
+          maxWidth: "450px",
+          whiteSpace: "normal",
+          overflowWrap: "break-word",
         }}
       >
-        {t("ScheduledMaintenanceBanner.bodyKey")}
+        Al momento alcune transazioni potrebbero non andare a buon fine. 
+        Stiamo lavorando per risolvere il problema.
+        Riprova più tardi.
       </Box>
     </Alert>
   );
