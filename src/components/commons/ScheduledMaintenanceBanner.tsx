@@ -16,16 +16,6 @@ export function ScheduledMaintenanceBanner() {
         }}
       >
         {t("ScheduledMaintenanceBanner.bodyKey")}
-        <Box mt={1}>
-          <Link
-            href="https://status.platform.pagopa.it/it/maintenance/619923" // TODO: understand whether the status page link is dynamic, in order to move it to the environment configuration.
-            target="_blank"
-            rel="noreferrer"
-            sx={{ fontWeight: 600 }}
-          >
-            {t("ScheduledMaintenanceBanner.linkTextKey")}
-          </Link>
-        </Box>
       </Box>
     </Alert>
   );

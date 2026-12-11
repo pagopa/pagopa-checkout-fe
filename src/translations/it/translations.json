@@ -510,8 +510,8 @@
     }
   },
   "ScheduledMaintenanceBanner": {
-    "titleKey": "Manutenzione programmata",
-    "bodyKey": "Non sarà possibile pagare dalle ore 00:01 alle ore 03:00 del 18 luglio 2025.",
+    "titleKey": "Possibili rallentamenti nei pagamenti",
+    "bodyKey": "Al momento alcune transazioni potrebbero non andare a buon fine. Stiamo lavorando per risolvere il problema.",
     "linkTextKey": "Maggiori informazioni"
   },
   "maintenancePage": {
