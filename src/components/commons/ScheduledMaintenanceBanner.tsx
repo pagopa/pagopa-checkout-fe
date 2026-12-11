@@ -15,9 +15,8 @@ export function ScheduledMaintenanceBanner() {
           overflowWrap: "break-word",
         }}
       >
-        Al momento alcune transazioni potrebbero non andare a buon fine. 
-        Stiamo lavorando per risolvere il problema.
-        Riprova più tardi.
+        Al momento alcune transazioni potrebbero non andare a buon fine. Stiamo
+        lavorando per risolvere il problema. Riprova più tardi.
       </Box>
     </Alert>
   );
