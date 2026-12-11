@@ -510,9 +510,9 @@
     }
   },
   "ScheduledMaintenanceBanner": {
-    "titleKey": "Geplante Wartung",
-    "bodyKey": "Es wird nicht möglich sein, Zahlungen zwischen 00:01 und 03:00 am 18. Juli 2025 vorzunehmen.",
-    "linkTextKey": "Weitere Informationen"
+    "titleKey": "Possibili rallentamenti nei pagamenti",
+    "bodyKey": "Al momento alcune transazioni potrebbero non andare a buon fine. Stiamo lavorando per risolvere il problema.",
+    "linkTextKey": "Maggiori informazioni"
   },
   "maintenancePage": {
     "title": "Wir arbeiten für dich",

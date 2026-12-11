@@ -510,9 +510,9 @@
     }
   },
   "ScheduledMaintenanceBanner": {
-    "titleKey": "Načrtovano vzdrževanje",
-    "bodyKey": "Plačilo ne bo mogoče od 00:01 do 03:00 dne 18. julija 2025.",
-    "linkTextKey": "Več informacij"
+    "titleKey": "Possibili rallentamenti nei pagamenti",
+    "bodyKey": "Al momento alcune transazioni potrebbero non andare a buon fine. Stiamo lavorando per risolvere il problema.",
+    "linkTextKey": "Maggiori informazioni"
   },
   "maintenancePage": {
     "title": "Delamo za vas",
