@@ -19,8 +19,14 @@ jest.mock("@mui/material", () => {
           {children}
         </div>
       ) : null,
-    DialogTitle: ({ children, sx }: any) => (
-      <div data-testid="dialog-title" style={{ ...sx }}>
+    DialogTitle: ({ children, sx, id, component }: any) => (
+      <div
+        data-testid="dialog-title"
+        data-component={component}
+        id={id}
+        data-sx={JSON.stringify(sx)}
+        style={{ ...sx }}
+      >
         {children}
       </div>
     ),
@@ -168,8 +174,53 @@ describe("InformationModal Component", () => {
     );
 
     // Check if the title has the correct ID
-    const titleElement = screen.getByTestId("typography-component");
+    const titleElement = screen.getByTestId("dialog-title");
     expect(titleElement).toHaveAttribute("id", "custom-title-id");
+  });
+
+  it("renders the title text directly inside an h2 DialogTitle", () => {
+    render(
+      <InformationModal open={true} onClose={mockOnClose} title="Modal Title">
+        <div>Test Content</div>
+      </InformationModal>
+    );
+
+    const titleElement = screen.getByTestId("dialog-title");
+    expect(titleElement).toHaveAttribute("data-component", "h2");
+    expect(titleElement).toHaveTextContent("Modal Title");
+  });
+
+  it("uses the default title spacing and allows overriding it", () => {
+    const getTitleSx = () =>
+      JSON.parse(screen.getByTestId("dialog-title").getAttribute("data-sx")!);
+    const { rerender } = render(
+      <InformationModal open={true} onClose={mockOnClose} title="Modal Title">
+        <div>Test Content</div>
+      </InformationModal>
+    );
+    expect(getTitleSx()).toEqual({ m: 0, px: 4, pt: 8, pb: 2 });
+
+    rerender(
+      <InformationModal
+        open={true}
+        onClose={mockOnClose}
+        title="Modal Title"
+        titleSx={{ pt: 4, pb: 6 }}
+      >
+        <div>Test Content</div>
+      </InformationModal>
+    );
+    expect(getTitleSx()).toEqual({ m: 0, px: 4, pt: 4, pb: 6 });
+  });
+
+  it("does not render an empty DialogTitle when title is not provided", () => {
+    render(
+      <InformationModal open={true} onClose={mockOnClose}>
+        <div>Test Content</div>
+      </InformationModal>
+    );
+
+    expect(screen.queryByTestId("dialog-title")).not.toBeInTheDocument();
   });
 
   it("applies custom style when provided", () => {

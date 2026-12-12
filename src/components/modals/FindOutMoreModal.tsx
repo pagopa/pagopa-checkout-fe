@@ -17,10 +17,8 @@ function FindOutMoreModal(props: IFindOutModeProps) {
       onClose={props.onClose}
       maxWidth="sm"
       hideIcon={true}
+      title={t("findOutMoreModal.title")}
     >
-      <Typography variant="h6" component={"div"} sx={{ pb: 2 }}>
-        {t("findOutMoreModal.title")}
-      </Typography>
       <Box display={"flex"} flexDirection={"column"} gap={"1em"}>
         <div>
           <Typography sx={{ fontWeight: "bold" }}>
