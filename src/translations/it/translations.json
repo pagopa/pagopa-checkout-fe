@@ -510,9 +510,9 @@
     }
   },
   "ScheduledMaintenanceBanner": {
-    "titleKey": "Possibili rallentamenti nei pagamenti",
-    "bodyKey": "Al momento alcune transazioni potrebbero non andare a buon fine. Stiamo lavorando per risolvere il problema.",
-    "linkTextKey": "Maggiori informazioni"
+    "titleKey": "Alcuni metodi di pagamento non sono disponibili",
+    "bodyKey": "È prevista una manutenzione straordinaria su alcuni metodi: usa quelli disponibili o riprova più tardi.",
+    "linkTextKey": "Per saperne di più"
   },
   "maintenancePage": {
     "title": "Stiamo lavorando per te",

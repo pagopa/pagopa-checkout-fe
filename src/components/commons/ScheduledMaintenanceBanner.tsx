@@ -1,5 +1,5 @@
 import React from "react";
-import { Alert, AlertTitle, Box } from "@mui/material";
+import { Alert, AlertTitle, Box, Link } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
 export function ScheduledMaintenanceBanner() {
@@ -15,8 +15,15 @@ export function ScheduledMaintenanceBanner() {
           overflowWrap: "break-word",
         }}
       >
-        Al momento alcune transazioni potrebbero non andare a buon fine. Stiamo
-        lavorando per risolvere il problema. Riprova più tardi.
+        {t("ScheduledMaintenanceBanner.bodyKey")}{" "}
+        <Link
+          href="https://status.platform.pagopa.it/it/maintenance/1155993"
+          target="_blank"
+          rel="noreferrer"
+          sx={{ fontWeight: 600 }}
+        >
+          {t("ScheduledMaintenanceBanner.linkTextKey")}
+        </Link>
       </Box>
     </Alert>
   );
