@@ -237,9 +237,10 @@ jest.mock("../../../../../components/modals/ErrorModal", () => ({
 
 jest.mock("../../../../../components/modals/InformationModal", () => ({
   __esModule: true,
-  default: ({ open, onClose, children }: any) =>
+  default: ({ open, onClose, children, title }: any) =>
     open ? (
       <div data-testid="info-modal" role="alertdialog">
+        <h2>{title}</h2>
         {children}
         <button data-testid="close-info-modal" onClick={onClose}>
           Close

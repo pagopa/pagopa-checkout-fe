@@ -30,10 +30,10 @@ describe("ScheduledMaintenanceBanner", () => {
       screen.getByText("[t]ScheduledMaintenanceBanner.titleKey")
     ).toBeInTheDocument();
     expect(
-      screen.getByText("[t]ScheduledMaintenanceBanner.bodyKey")
+      screen.getByText(
+        /Al momento alcune transazioni potrebbero non andare a buon fine/
+      )
     ).toBeInTheDocument();
-    expect(
-      screen.getByText("[t]ScheduledMaintenanceBanner.linkTextKey")
-    ).toBeInTheDocument();
+    expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 });

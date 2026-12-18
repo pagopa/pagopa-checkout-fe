@@ -17,10 +17,8 @@ export function CancelPayment(props: {
       maxWidth="sm"
       hideIcon={true}
       style={{ width: "444px" }}
+      title={t("paymentCheckPage.modal.cancelTitle")}
     >
-      <Typography variant="h6" component={"div"} sx={{ pb: 2 }}>
-        {t("paymentCheckPage.modal.cancelTitle")}
-      </Typography>
       <Typography
         variant="body1"
         component={"div"}

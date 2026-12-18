@@ -17,15 +17,9 @@ export function UserLogout(props: {
       maxWidth="sm"
       hideIcon={true}
       style={{ width: "444px" }}
+      title={t("userSession.logoutModal.title")}
+      titleId="logoutModalTitle"
     >
-      <Typography
-        id="logoutModalTitle"
-        variant="h6"
-        component={"div"}
-        sx={{ pb: 2 }}
-      >
-        {t("userSession.logoutModal.title")}
-      </Typography>
       <Typography
         variant="body1"
         component={"div"}

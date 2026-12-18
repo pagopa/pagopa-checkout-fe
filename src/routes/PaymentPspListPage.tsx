@@ -1,4 +1,4 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { pipe } from "fp-ts/lib/function";
@@ -32,7 +32,7 @@ import { Bundle } from "../../generated/definitions/payment-ecommerce/Bundle";
 import { CalculateFeeResponse } from "../../generated/definitions/payment-ecommerce/CalculateFeeResponse";
 import { SessionPaymentMethodResponse } from "../../generated/definitions/payment-ecommerce/SessionPaymentMethodResponse";
 import { FormButtons } from "../components/FormButtons/FormButtons";
-import InformationModal from "../components/modals/InformationModal";
+import { PspNotFoundModal } from "../components/modals/PspNotFoundModal";
 import {
   MixpanelEventCategory,
   MixpanelEventsId,
@@ -267,46 +267,13 @@ export default function PaymentPspListPage() {
         />
 
         {!!pspNotFoundModal && (
-          <InformationModal
+          <PspNotFoundModal
             open={pspNotFoundModal}
             onClose={() => {
               setPspNotFoundModalOpen(false);
               navigate(`/${CheckoutRoutes.SCEGLI_METODO}`, { replace: true });
             }}
-            maxWidth="sm"
-            hideIcon={true}
-          >
-            <Typography
-              variant="h6"
-              component={"div"}
-              sx={{ pb: 2 }}
-              id="pspNotFoundTitleId"
-            >
-              {t("pspUnavailable.title")}
-            </Typography>
-            <Typography
-              variant="body1"
-              component={"div"}
-              sx={{ whiteSpace: "pre-line" }}
-              id="pspNotFoundBodyId"
-            >
-              {t("pspUnavailable.body")}
-            </Typography>
-            <Box display="flex" justifyContent="flex-end" sx={{ mt: 3 }}>
-              <Button
-                variant="contained"
-                onClick={() => {
-                  setPspNotFoundModalOpen(false);
-                  navigate(`/${CheckoutRoutes.SCEGLI_METODO}`, {
-                    replace: true,
-                  });
-                }}
-                id="pspNotFoundCtaId"
-              >
-                {t("pspUnavailable.cta.primary")}
-              </Button>
-            </Box>
-          </InformationModal>
+          />
         )}
         <PaymentPspListSortingDrawer
           open={drawerOpen}
