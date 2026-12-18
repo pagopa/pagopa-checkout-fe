@@ -151,7 +151,6 @@ export default function PaymentSummaryPage() {
       />
       <InformationModal
         title={t("paymentSummaryPage.dialog.title")}
-        titleSx={{ pt: 4, pb: 6 }}
         open={modalOpen}
         onClose={handleClose}
         maxWidth="sm"

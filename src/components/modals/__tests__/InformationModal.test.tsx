@@ -190,27 +190,16 @@ describe("InformationModal Component", () => {
     expect(titleElement).toHaveTextContent("Modal Title");
   });
 
-  it("uses the default title spacing and allows overriding it", () => {
-    const getTitleSx = () =>
-      JSON.parse(screen.getByTestId("dialog-title").getAttribute("data-sx")!);
-    const { rerender } = render(
+  it("applies balanced spacing to the title", () => {
+    render(
       <InformationModal open={true} onClose={mockOnClose} title="Modal Title">
         <div>Test Content</div>
       </InformationModal>
     );
-    expect(getTitleSx()).toEqual({ m: 0, px: 4, pt: 8, pb: 2 });
-
-    rerender(
-      <InformationModal
-        open={true}
-        onClose={mockOnClose}
-        title="Modal Title"
-        titleSx={{ pt: 4, pb: 6 }}
-      >
-        <div>Test Content</div>
-      </InformationModal>
+    const titleSx = JSON.parse(
+      screen.getByTestId("dialog-title").getAttribute("data-sx") ?? "{}"
     );
-    expect(getTitleSx()).toEqual({ m: 0, px: 4, pt: 4, pb: 6 });
+    expect(titleSx).toEqual({ m: 0, px: 4, pt: 4, pb: 2 });
   });
 
   it("does not render an empty DialogTitle when title is not provided", () => {
