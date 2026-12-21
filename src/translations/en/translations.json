@@ -488,7 +488,6 @@
     "title": "The payee is taking more time than usual..."
   },
   "privacyInfo": {
-    "googleDesc": "Form protected by reCAPTCHA and Google.",
     "privacyDesc": "By continuing you accept the service <terms>terms and conditions of use</terms> and confirm to have read the <privacy>Privacy Policy</privacy>",
     "privacyDonation": "Additional terms of the Donation service in favor of the emergency in Ukraine"
   },
@@ -519,9 +518,9 @@
     }
   },
   "ScheduledMaintenanceBanner": {
-    "titleKey": "Scheduled maintenance",
-    "bodyKey": "It will not be possible to make payments from 00:01 to 03:00 on 18 July 2025.",
-    "linkTextKey": "More information"
+    "titleKey": "Possibili rallentamenti nei pagamenti",
+    "bodyKey": "Al momento alcune transazioni potrebbero non andare a buon fine. Stiamo lavorando per risolvere il problema.",
+    "linkTextKey": "Maggiori informazioni"
   },
   "maintenancePage": {
     "title": "We're working for you",

@@ -4,7 +4,6 @@ import { MemoryRouter } from "react-router-dom";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import IFrameCardPage from "../../routes/IframeCardPage";
 import {
-  getReCaptchaKey,
   getSessionItem,
   SessionItems,
 } from "../../utils/storage/sessionStorage";
@@ -38,7 +37,6 @@ jest.mock("../../utils/config/config", () => ({
     CHECKOUT_API_PAYMENT_TRANSACTIONS_BASEPATH: "/transactions",
     CHECKOUT_POLLING_ACTIVATION_INTERVAL: 10000,
     CHECKOUT_POLLING_ACTIVATION_ATTEMPTS: 5,
-    CHECKOUT_RECAPTCHA_SITE_KEY: "test-recaptcha-key",
     CHECKOUT_DONATIONS_URL: "https://test.donations.url",
     CHECKOUT_SURVEY_SHOW: false,
     CHECKOUT_NPG_SDK_URL: "https://test.npg.sdk.url",
@@ -62,7 +60,7 @@ jest.mock("react-router-dom", () => ({
   useNavigate: () => navigate,
 }));
 
-// Mock translations and recaptcha
+// Mock translations
 jest.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
   Trans: ({
@@ -78,7 +76,6 @@ jest.mock("react-i18next", () => ({
 jest.mock("../../utils/storage/sessionStorage", () => ({
   getSessionItem: jest.fn(),
   setSessionItem: jest.fn(),
-  getReCaptchaKey: jest.fn(),
   SessionItems: {
     transaction: "transaction",
   },
@@ -152,7 +149,6 @@ const createSessionResponse: CreateSessionResponse = {
 describe("IFrameCardPage", () => {
   beforeEach(() => {
     (getSessionItem as jest.Mock).mockImplementation(mockGetSessionItem);
-    (getReCaptchaKey as jest.Mock).mockImplementation(() => "recaptchaSiteKey");
     (retrieveCardData as jest.Mock).mockImplementation(() => sessionPayment);
     (npgSessionsFields as jest.Mock).mockImplementation(
       () => createSessionResponse
