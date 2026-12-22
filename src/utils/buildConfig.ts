@@ -42,6 +42,13 @@ export default (buildConfig: BuildConfig) => {
       });
     },
     onBuildError({ id, errorCode, errorMessage }: NpgEvtData) {
+      // TODO PIDM-1025: temporary log to check which errorCode NPG sends per field, remove before merge
+      // eslint-disable-next-line no-console
+      console.log("[PIDM-1025] NPG onBuildError", {
+        id,
+        errorCode,
+        errorMessage,
+      });
       // write some code to manage the wrong data entering in the specified field: evtData.id
       // the action can be finely tuned based on the provided error code available at evtData.errorCode
       // the possible cases are:

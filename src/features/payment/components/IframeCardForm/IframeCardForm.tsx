@@ -32,6 +32,19 @@ import { IframeCardField } from "./IframeCardField";
 import type { FieldId, FieldStatus, FormStatus } from "./types";
 import { IdFields } from "./types";
 
+// keeps the text available to assistive technologies while hiding it visually
+const visuallyHidden = {
+  position: "absolute",
+  width: "1px",
+  height: "1px",
+  padding: 0,
+  margin: "-1px",
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+  border: 0,
+} as const;
+
 interface Props {
   loading?: boolean;
   onCancel: () => void;
@@ -313,6 +326,9 @@ export default function IframeCardForm(props: Props) {
   return (
     <>
       <form id="iframe-card-form" onSubmit={handleSubmit}>
+        <Typography component="p" sx={visuallyHidden}>
+          {t("inputCardPage.allFieldsRequired")}
+        </Typography>
         <Box>
           <Box>
             <IframeCardField

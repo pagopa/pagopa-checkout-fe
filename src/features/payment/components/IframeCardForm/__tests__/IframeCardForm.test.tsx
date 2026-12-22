@@ -589,6 +589,14 @@ describe("IframeCardForm", () => {
     );
   });
 
+  it("should announce to screen readers that all fields are required", () => {
+    render(<IframeCardForm onCancel={mockOnCancel} />);
+
+    expect(
+      screen.getByText("inputCardPage.allFieldsRequired")
+    ).toBeInTheDocument();
+  });
+
   it("should handle cancel button click", () => {
     render(<IframeCardForm onCancel={mockOnCancel} />);
 
