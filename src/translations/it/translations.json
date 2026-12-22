@@ -105,6 +105,7 @@
     "buttonClose": "Chiudi"
   },
   "inputCardPage": {
+    "allFieldsRequired": "Tutti i campi sono obbligatori",
     "formErrors": {
       "cid": "Inserisci 4 cifre",
       "cvv": "Inserisci 3 cifre",
@@ -500,6 +501,14 @@
     "HF0006": "Inserisci mm/aa",
     "HF0007": "Inserisci come riportato sulla carta",
     "HF0009": "Verifica 3DS fallita"
+  },
+  "errorMessageNPGByField": {
+    "CARD_NUMBER": {
+      "HF0004": "Inserisci un numero carta valido"
+    },
+    "SECURITY_CODE": {
+      "HF0004": "Inserisci un CVV valido"
+    }
   },
   "userSession": {
     "logoutModal": {

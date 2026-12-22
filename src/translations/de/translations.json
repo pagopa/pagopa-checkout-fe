@@ -105,6 +105,7 @@
     "buttonClose": "Schließen"
   },
   "inputCardPage": {
+    "allFieldsRequired": "Alle Felder sind Pflichtfelder",
     "formErrors": {
       "cid": "Vier Ziffern eingeben",
       "cvv": "3 Ziffern eingeben",
@@ -500,6 +501,14 @@
     "HF0006": "MM/JJ eingeben",
     "HF0007": "Genau wie auf der Karte eingeben",
     "HF0009": "3DS-Überprüfung fehlgeschlagen"
+  },
+  "errorMessageNPGByField": {
+    "CARD_NUMBER": {
+      "HF0004": "Gültige Kartennummer eingeben"
+    },
+    "SECURITY_CODE": {
+      "HF0004": "Gültigen CVV eingeben"
+    }
   },
   "userSession": {
     "logoutModal": {

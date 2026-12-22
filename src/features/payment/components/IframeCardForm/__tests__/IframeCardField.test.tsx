@@ -10,13 +10,25 @@ jest.mock("@mui/icons-material/ErrorOutline", () => ({
   default: () => <div data-testid="error-icon" />,
 }));
 
+const mockTranslations: Record<string, string> = {
+  "errorMessageNPG.HF0004": "Inserisci un numero valido",
+  "errorMessageNPGByField.CARD_NUMBER.HF0004":
+    "Inserisci un numero carta valido",
+  "errorMessageNPGByField.SECURITY_CODE.HF0004": "Inserisci un CVV valido",
+};
+
 jest.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string, options?: any) => {
-      if (key.startsWith("errorMessageNPG.")) {
+    t: (keys: string | Array<string>, options?: any) => {
+      const keyList = Array.isArray(keys) ? keys : [keys];
+      const found = keyList.find((key) => key in mockTranslations);
+      if (found) {
+        return mockTranslations[found];
+      }
+      if (keyList.some((key) => key.startsWith("errorMessageNPG"))) {
         return options?.defaultValue || "Fallback error message";
       }
-      return key;
+      return keyList[0];
     },
   }),
 }));
@@ -224,6 +236,7 @@ describe("IframeCardField Component", () => {
 
     const iframe = container.querySelector(`#frame_${defaultProps.id}`);
     expect(iframe).not.toHaveAttribute("aria-label");
+    expect(iframe).toHaveAttribute("title", "Card Number");
 
     const label = screen.getByText("Card Number");
     expect(label).toHaveAttribute("aria-hidden", "true");
@@ -244,8 +257,53 @@ describe("IframeCardField Component", () => {
 
     const errorMessage = screen.getByText("Invalid card number");
     expect(errorMessage).toHaveAttribute("aria-hidden", "false");
-    expect(errorMessage).toHaveAttribute("aria-live", "polite");
+    expect(errorMessage).not.toHaveAttribute("aria-live");
     expect(errorMessage).toHaveAttribute("role", "alert");
+  });
+
+  it("shows a field specific error message when available", () => {
+    const { rerender } = renderWithTheme(
+      <IframeCardField
+        {...defaultProps}
+        id={IdFields.SECURITY_CODE}
+        errorCode="HF0004"
+        errorMessage="Invalid number"
+        isValid={false}
+      />
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Inserisci un CVV valido"
+    );
+
+    rerender(
+      <ThemeProvider theme={theme}>
+        <IframeCardField
+          {...defaultProps}
+          id={IdFields.CARD_NUMBER}
+          errorCode="HF0004"
+          errorMessage="Invalid number"
+          isValid={false}
+        />
+      </ThemeProvider>
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Inserisci un numero carta valido"
+    );
+  });
+
+  it("falls back to the generic error message when no field specific one exists", () => {
+    renderWithTheme(
+      <IframeCardField
+        {...defaultProps}
+        id={IdFields.EXPIRATION_DATE}
+        errorCode="HF0004"
+        errorMessage="Invalid number"
+        isValid={false}
+      />
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Inserisci un numero valido"
+    );
   });
 
   // Fix for the "sets aria-busy attribute on loading state" test

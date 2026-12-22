@@ -84,7 +84,12 @@ export function IframeCardField(props: Props) {
         {label}
       </InputLabel>
       <Box sx={styles.box} aria-busy={!isAllFieldsLoaded}>
-        <iframe id={`frame_${id}`} seamless style={styles.iframe} />
+        <iframe
+          id={`frame_${id}`}
+          title={label}
+          seamless
+          style={styles.iframe}
+        />
         <Box
           style={styles.fieldStatusIcon}
           role="presentation"
@@ -99,12 +104,15 @@ export function IframeCardField(props: Props) {
           error
           id={`frame_${id}_hint`}
           aria-hidden={isValid}
-          aria-live="polite"
           role="alert"
         >
-          {t(`errorMessageNPG.${errorCode}`, {
-            defaultValue: errorMessage,
-          })}
+          {t(
+            [
+              `errorMessageNPGByField.${id}.${errorCode}`,
+              `errorMessageNPG.${errorCode}`,
+            ],
+            { defaultValue: errorMessage }
+          )}
         </FormHelperText>
       )}
     </FormControl>

@@ -81,7 +81,7 @@ describe("FormButtons Component", () => {
     render(<FormButtons {...defaultProps} loadingSubmit={true} />);
 
     // When submit is loading, the cancel button should be disabled
-    const cancelButton = screen.getByLabelText("Cancel");
+    const cancelButton = screen.getByText("Cancel").closest("button");
     expect(cancelButton).toBeDisabled();
   });
 
@@ -90,7 +90,7 @@ describe("FormButtons Component", () => {
 
     // Check that the loading aria-label is applied
     const submitButton = screen.getByLabelText("Loading...");
-    expect(submitButton).toHaveAttribute("aria-live", "polite");
+    expect(submitButton).not.toHaveAttribute("aria-live");
 
     // Check that the button text is empty during loading
     expect(submitButton).toHaveTextContent("");
@@ -101,7 +101,7 @@ describe("FormButtons Component", () => {
 
     // Check that the loading aria-label is applied
     const cancelButton = screen.getByLabelText("Loading...");
-    expect(cancelButton).toHaveAttribute("aria-live", "polite");
+    expect(cancelButton).not.toHaveAttribute("aria-live");
 
     // Check that the button text is empty during loading
     expect(cancelButton).toHaveTextContent("");
@@ -237,13 +237,15 @@ describe("FormButtons Component", () => {
     const submitButton = screen.getByText("Submit");
     const cancelButton = screen.getByText("Cancel");
 
-    // Check aria-live attribute
-    expect(submitButton).toHaveAttribute("aria-live", "polite");
-    expect(cancelButton).toHaveAttribute("aria-live", "polite");
+    // aria-live is not needed on buttons
+    expect(submitButton).not.toHaveAttribute("aria-live");
+    expect(cancelButton).not.toHaveAttribute("aria-live");
 
-    // Check aria-label attribute
-    expect(submitButton).toHaveAttribute("aria-label", "Submit");
-    expect(cancelButton).toHaveAttribute("aria-label", "Cancel");
+    // the accessible name comes from the visible text, no redundant aria-label
+    expect(submitButton).not.toHaveAttribute("aria-label");
+    expect(cancelButton).not.toHaveAttribute("aria-label");
+    expect(screen.getByRole("button", { name: "Submit" })).toBe(submitButton);
+    expect(screen.getByRole("button", { name: "Cancel" })).toBe(cancelButton);
 
     // In the default state, aria-hidden should not be present
     // or should be null since it's only set when loading states are true
@@ -254,14 +256,14 @@ describe("FormButtons Component", () => {
   it("sets aria-hidden on submit button when cancel is loading", () => {
     render(<FormButtons {...defaultProps} loadingCancel={true} />);
 
-    const submitButton = screen.getByLabelText("Submit");
+    const submitButton = screen.getByText("Submit").closest("button");
     expect(submitButton).toHaveAttribute("aria-hidden", "true");
   });
 
   it("sets aria-hidden on cancel button when submit is loading", () => {
     render(<FormButtons {...defaultProps} loadingSubmit={true} />);
 
-    const cancelButton = screen.getByLabelText("Cancel");
+    const cancelButton = screen.getByText("Cancel").closest("button");
     expect(cancelButton).toHaveAttribute("aria-hidden", "true");
   });
 
