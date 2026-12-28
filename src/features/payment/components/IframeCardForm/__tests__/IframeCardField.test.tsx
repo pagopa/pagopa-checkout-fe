@@ -10,13 +10,25 @@ jest.mock("@mui/icons-material/ErrorOutline", () => ({
   default: () => <div data-testid="error-icon" />,
 }));
 
+const mockTranslations: Record<string, string> = {
+  "errorMessageNPG.HF0004": "Inserisci un numero valido",
+  "errorMessageNPGByField.CARD_NUMBER.HF0004":
+    "Inserisci un numero carta valido",
+  "errorMessageNPGByField.SECURITY_CODE.HF0004": "Inserisci un CVV valido",
+};
+
 jest.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string, options?: any) => {
-      if (key.startsWith("errorMessageNPG.")) {
+    t: (keys: string | Array<string>, options?: any) => {
+      const keyList = Array.isArray(keys) ? keys : [keys];
+      const found = keyList.find((key) => key in mockTranslations);
+      if (found) {
+        return mockTranslations[found];
+      }
+      if (keyList.some((key) => key.startsWith("errorMessageNPG"))) {
         return options?.defaultValue || "Fallback error message";
       }
-      return key;
+      return keyList[0];
     },
   }),
 }));
@@ -61,6 +73,8 @@ describe("IframeCardField Component", () => {
     activeField: undefined as FieldId | undefined,
     fields: mockFields,
     isAllFieldsLoaded: true,
+    // errors are visible only on fields already left by the user
+    isTouched: true,
   };
 
   it("renders component with correct props", () => {
@@ -224,6 +238,7 @@ describe("IframeCardField Component", () => {
 
     const iframe = container.querySelector(`#frame_${defaultProps.id}`);
     expect(iframe).not.toHaveAttribute("aria-label");
+    expect(iframe).toHaveAttribute("title", "Card Number");
 
     const label = screen.getByText("Card Number");
     expect(label).toHaveAttribute("aria-hidden", "true");
@@ -243,9 +258,75 @@ describe("IframeCardField Component", () => {
     );
 
     const errorMessage = screen.getByText("Invalid card number");
-    expect(errorMessage).toHaveAttribute("aria-hidden", "false");
-    expect(errorMessage).toHaveAttribute("aria-live", "polite");
+    expect(errorMessage).not.toHaveAttribute("aria-hidden");
+    expect(errorMessage).not.toHaveAttribute("aria-live");
     expect(errorMessage).toHaveAttribute("role", "alert");
+  });
+
+  it("does not show the error while the field has not been left yet", () => {
+    renderWithTheme(
+      <IframeCardField
+        {...defaultProps}
+        isTouched={false}
+        errorCode="HF0004"
+        errorMessage="Invalid number"
+        isValid={false}
+      />
+    );
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    const errorIcon = screen
+      .getByTestId("error-icon")
+      .closest('[role="presentation"]');
+    expect(errorIcon).toHaveStyle("visibility: hidden");
+    expect(screen.getByText("Card Number")).not.toHaveStyle(
+      `color: ${theme.palette.error.dark}`
+    );
+  });
+
+  it("shows a field specific error message when available", () => {
+    const { rerender } = renderWithTheme(
+      <IframeCardField
+        {...defaultProps}
+        id={IdFields.SECURITY_CODE}
+        errorCode="HF0004"
+        errorMessage="Invalid number"
+        isValid={false}
+      />
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Inserisci un CVV valido"
+    );
+
+    rerender(
+      <ThemeProvider theme={theme}>
+        <IframeCardField
+          {...defaultProps}
+          id={IdFields.CARD_NUMBER}
+          errorCode="HF0004"
+          errorMessage="Invalid number"
+          isValid={false}
+        />
+      </ThemeProvider>
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Inserisci un numero carta valido"
+    );
+  });
+
+  it("falls back to the generic error message when no field specific one exists", () => {
+    renderWithTheme(
+      <IframeCardField
+        {...defaultProps}
+        id={IdFields.EXPIRATION_DATE}
+        errorCode="HF0004"
+        errorMessage="Invalid number"
+        isValid={false}
+      />
+    );
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Inserisci un numero valido"
+    );
   });
 
   // Fix for the "sets aria-busy attribute on loading state" test

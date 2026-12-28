@@ -105,6 +105,7 @@
     "buttonClose": "Close"
   },
   "inputCardPage": {
+    "allFieldsRequired": "All fields are required",
     "formErrors": {
       "cid": "Enter 4 digits",
       "cvv": "Enter 3 digits",
@@ -500,6 +501,14 @@
     "HF0006": "Enter mm/yy",
     "HF0007": "Enter name as shown on the card",
     "HF0009": "3DS verification failed"
+  },
+  "errorMessageNPGByField": {
+    "CARD_NUMBER": {
+      "HF0004": "Enter a valid card number"
+    },
+    "SECURITY_CODE": {
+      "HF0004": "Enter a valid CVV"
+    }
   },
   "userSession": {
     "logoutModal": {

@@ -22,6 +22,7 @@ interface Props {
   errorCode?: string | null;
   errorMessage?: string | null;
   isValid?: boolean;
+  isTouched?: boolean;
   activeField: FieldId | undefined;
   isAllFieldsLoaded?: boolean;
 }
@@ -41,16 +42,10 @@ interface Styles {
 }
 
 export function IframeCardField(props: Props) {
-  const {
-    fields,
-    id,
-    errorCode,
-    errorMessage,
-    label,
-    isValid,
-    isAllFieldsLoaded,
-  } = props;
+  const { fields, id, errorCode, errorMessage, label, isAllFieldsLoaded } =
+    props;
   const { t } = useTranslation();
+  const showError = hasVisibleError(props);
 
   const styles = useStyles(props);
 
@@ -84,27 +79,29 @@ export function IframeCardField(props: Props) {
         {label}
       </InputLabel>
       <Box sx={styles.box} aria-busy={!isAllFieldsLoaded}>
-        <iframe id={`frame_${id}`} seamless style={styles.iframe} />
+        <iframe
+          id={`frame_${id}`}
+          title={label}
+          seamless
+          style={styles.iframe}
+        />
         <Box
           style={styles.fieldStatusIcon}
           role="presentation"
-          visibility={isValid === false ? "visible" : "hidden"}
+          visibility={showError ? "visible" : "hidden"}
         >
           <ErrorOutlineIcon sx={{ mr: 2.5, color: "#BB4A4A" }} />
         </Box>
       </Box>
-      {(errorMessage || errorCode) && (
-        <FormHelperText
-          required
-          error
-          id={`frame_${id}_hint`}
-          aria-hidden={isValid}
-          aria-live="polite"
-          role="alert"
-        >
-          {t(`errorMessageNPG.${errorCode}`, {
-            defaultValue: errorMessage,
-          })}
+      {showError && (errorMessage || errorCode) && (
+        <FormHelperText required error id={`frame_${id}_hint`} role="alert">
+          {t(
+            [
+              `errorMessageNPGByField.${id}.${errorCode}`,
+              `errorMessageNPG.${errorCode}`,
+            ],
+            { defaultValue: errorMessage }
+          )}
         </FormHelperText>
       )}
     </FormControl>
@@ -187,13 +184,18 @@ const useStyles = (props: Props): Styles => {
   };
 };
 
+// errors are shown only once the user has left the field at least once
+const hasVisibleError = ({ isValid, isTouched }: Props) =>
+  isValid === false && isTouched === true;
+
 // Function to calculate border styles based on validity and active focus
-const useBorderStyles = ({ isValid, activeField, id }: Props) => {
+const useBorderStyles = (props: Props) => {
+  const { activeField, id } = props;
   const { palette } = useTheme();
   const errorColor = palette.error.dark;
   const focusColor = palette.primary.main;
 
-  if (isValid === false) {
+  if (hasVisibleError(props)) {
     return {
       labelColor: errorColor,
       boxColor: errorColor,

@@ -51,14 +51,11 @@ export function FormButtons(props: {
               minHeight: 45,
               ...(props.hideCancel ? { display: "none" } : {}),
             }}
-            aria-live="polite"
             aria-label={
-              props.loadingCancel
-                ? t("ariaLabels.loading")
-                : t(props.cancelTitle)
+              props.loadingCancel ? t("ariaLabels.loading") : undefined
             }
             id={props.idCancel}
-            aria-hidden={props.loadingSubmit}
+            aria-hidden={props.loadingSubmit || undefined}
           >
             {props.loadingCancel ? "" : t(props.cancelTitle)}
           </LoadingButton>
@@ -81,13 +78,10 @@ export function FormButtons(props: {
               height: "100%",
               minHeight: 45,
             }}
-            aria-live="polite"
             aria-label={
-              props.loadingSubmit
-                ? t("ariaLabels.loading")
-                : t(props.submitTitle)
+              props.loadingSubmit ? t("ariaLabels.loading") : undefined
             }
-            aria-hidden={props.loadingCancel}
+            aria-hidden={props.loadingCancel || undefined}
           >
             {props.loadingSubmit ? "" : t(props.submitTitle)}
           </LoadingButton>

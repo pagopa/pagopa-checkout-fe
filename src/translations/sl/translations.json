@@ -105,6 +105,7 @@
     "buttonClose": "Zapri"
   },
   "inputCardPage": {
+    "allFieldsRequired": "Vsa polja so obvezna",
     "formErrors": {
       "cid": "Vnesite 4-mestna številka",
       "cvv": "Vnesite 3-mestna številka",
@@ -500,6 +501,14 @@
     "HF0006": "Vnesite mm/ll",
     "HF0007": "Vnesite, kot je navedeno na kartici",
     "HF0009": "Preverjanje 3DS ni uspelo"
+  },
+  "errorMessageNPGByField": {
+    "CARD_NUMBER": {
+      "HF0004": "Vnesite veljavno številko kartice"
+    },
+    "SECURITY_CODE": {
+      "HF0004": "Vnesite veljavno kodo CVV"
+    }
   },
   "userSession": {
     "logoutModal": {
