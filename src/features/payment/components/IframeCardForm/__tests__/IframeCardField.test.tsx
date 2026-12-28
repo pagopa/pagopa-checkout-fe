@@ -73,6 +73,8 @@ describe("IframeCardField Component", () => {
     activeField: undefined as FieldId | undefined,
     fields: mockFields,
     isAllFieldsLoaded: true,
+    // errors are visible only on fields already left by the user
+    isTouched: true,
   };
 
   it("renders component with correct props", () => {
@@ -256,9 +258,30 @@ describe("IframeCardField Component", () => {
     );
 
     const errorMessage = screen.getByText("Invalid card number");
-    expect(errorMessage).toHaveAttribute("aria-hidden", "false");
+    expect(errorMessage).not.toHaveAttribute("aria-hidden");
     expect(errorMessage).not.toHaveAttribute("aria-live");
     expect(errorMessage).toHaveAttribute("role", "alert");
+  });
+
+  it("does not show the error while the field has not been left yet", () => {
+    renderWithTheme(
+      <IframeCardField
+        {...defaultProps}
+        isTouched={false}
+        errorCode="HF0004"
+        errorMessage="Invalid number"
+        isValid={false}
+      />
+    );
+
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    const errorIcon = screen
+      .getByTestId("error-icon")
+      .closest('[role="presentation"]');
+    expect(errorIcon).toHaveStyle("visibility: hidden");
+    expect(screen.getByText("Card Number")).not.toHaveStyle(
+      `color: ${theme.palette.error.dark}`
+    );
   });
 
   it("shows a field specific error message when available", () => {

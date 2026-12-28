@@ -206,6 +206,7 @@ jest.mock("../IframeCardField", () => ({
     label,
     id,
     isValid,
+    isTouched,
     errorMessage,
     activeField,
     isAllFieldsLoaded,
@@ -214,6 +215,7 @@ jest.mock("../IframeCardField", () => ({
       data-testid={`iframe-field-${id}`}
       data-active={activeField === id}
       data-loaded={isAllFieldsLoaded}
+      data-touched={isTouched === true}
     >
       <label>{label}</label>
       <div data-valid={isValid}>{errorMessage}</div>
@@ -942,6 +944,62 @@ describe("IframeCardForm", () => {
         })
       );
     });
+  });
+});
+
+describe("IframeCardForm touched fields", () => {
+  const dispatchNpgMessage = (data: Record<string, string>) =>
+    act(() => {
+      window.dispatchEvent(
+        new MessageEvent("message", {
+          origin: "https://test.npg.sdk.url",
+          data,
+        })
+      );
+    });
+
+  beforeEach(() => {
+    jest.clearAllMocks();
+    (helper.npgSessionsFields as jest.Mock).mockImplementation(
+      (_onError, onResponse) => {
+        onResponse(setupMockSessionResponse());
+      }
+    );
+  });
+
+  it("marks a field as touched only after it has been blurred", async () => {
+    render(<IframeCardForm onCancel={jest.fn()} />);
+    await waitFor(mockIframeFieldCardNumber);
+
+    const cardNumber = screen.getByTestId("iframe-field-CARD_NUMBER");
+    expect(cardNumber).toHaveAttribute("data-touched", "false");
+
+    dispatchNpgMessage({ event: "FIELD_FOCUSSED", id: "CARD_NUMBER" });
+    expect(cardNumber).toHaveAttribute("data-touched", "false");
+
+    dispatchNpgMessage({ event: "FIELD_BLURRED", id: "CARD_NUMBER" });
+    expect(cardNumber).toHaveAttribute("data-touched", "true");
+    expect(screen.getByTestId("iframe-field-SECURITY_CODE")).toHaveAttribute(
+      "data-touched",
+      "false"
+    );
+  });
+
+  it("falls back to the focused field when the blur event has no id", async () => {
+    render(<IframeCardForm onCancel={jest.fn()} />);
+    await waitFor(mockIframeFieldCardNumber);
+
+    dispatchNpgMessage({ event: "FIELD_FOCUSSED", id: "SECURITY_CODE" });
+    dispatchNpgMessage({ event: "FIELD_BLURRED" });
+
+    expect(screen.getByTestId("iframe-field-SECURITY_CODE")).toHaveAttribute(
+      "data-touched",
+      "true"
+    );
+    expect(screen.getByTestId("iframe-field-CARD_NUMBER")).toHaveAttribute(
+      "data-touched",
+      "false"
+    );
   });
 });
 

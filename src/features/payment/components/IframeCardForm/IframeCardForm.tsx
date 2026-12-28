@@ -156,6 +156,12 @@ export default function IframeCardForm(props: Props) {
   );
   const [formStatus, setFormStatus] =
     React.useState<FormStatus>(initialFieldsState);
+  // fields left at least once: errors are shown only after the first blur,
+  // so users (and screen readers) are not interrupted while still typing
+  const [touchedFields, setTouchedFields] = React.useState<
+    Partial<Record<FieldId, boolean>>
+  >({});
+  const activeFieldRef = React.useRef<FieldId | undefined>(undefined);
   const dispatch = useAppDispatch();
 
   const [buildInstance, setBuildInstance] = React.useState();
@@ -210,9 +216,15 @@ export default function IframeCardForm(props: Props) {
       setLoading,
     });
 
+  const updateActiveField = (id: FieldId | undefined) => {
+    // eslint-disable-next-line functional/immutable-data
+    activeFieldRef.current = id;
+    setActiveField(id);
+  };
+
   const onChange = (id: FieldId, status: FieldStatus) => {
     if (Object.keys(IdFields).includes(id)) {
-      setActiveField(id);
+      updateActiveField(id);
       setFormStatus((fields) => ({
         ...fields,
         [id]: status,
@@ -235,13 +247,17 @@ export default function IframeCardForm(props: Props) {
         return;
       }
       const { event: eventName, id } = event.data;
-      if (
-        eventName === "FIELD_FOCUSSED" &&
-        Object.keys(IdFields).includes(id)
-      ) {
-        setActiveField(id);
+      const isKnownField = Object.keys(IdFields).includes(id);
+      if (eventName === "FIELD_FOCUSSED" && isKnownField) {
+        updateActiveField(id);
       } else if (eventName === "FIELD_BLURRED") {
-        setActiveField(undefined);
+        const blurredField: FieldId | undefined = isKnownField
+          ? id
+          : activeFieldRef.current;
+        if (blurredField) {
+          setTouchedFields((touched) => ({ ...touched, [blurredField]: true }));
+        }
+        updateActiveField(undefined);
       }
     };
     window.addEventListener("message", onMessage);
@@ -338,6 +354,7 @@ export default function IframeCardForm(props: Props) {
               errorCode={formStatus.CARD_NUMBER?.errorCode}
               errorMessage={formStatus.CARD_NUMBER?.errorMessage}
               isValid={formStatus.CARD_NUMBER?.isValid}
+              isTouched={touchedFields.CARD_NUMBER}
               activeField={activeField}
               isAllFieldsLoaded={isAllFieldsLoaded}
             />
@@ -355,6 +372,7 @@ export default function IframeCardForm(props: Props) {
                 errorCode={formStatus.EXPIRATION_DATE?.errorCode}
                 errorMessage={formStatus.EXPIRATION_DATE?.errorMessage}
                 isValid={formStatus.EXPIRATION_DATE?.isValid}
+                isTouched={touchedFields.EXPIRATION_DATE}
                 activeField={activeField}
                 isAllFieldsLoaded={isAllFieldsLoaded}
               />
@@ -367,6 +385,7 @@ export default function IframeCardForm(props: Props) {
                 errorCode={formStatus.SECURITY_CODE?.errorCode}
                 errorMessage={formStatus.SECURITY_CODE?.errorMessage}
                 isValid={formStatus.SECURITY_CODE?.isValid}
+                isTouched={touchedFields.SECURITY_CODE}
                 activeField={activeField}
                 isAllFieldsLoaded={isAllFieldsLoaded}
               />
@@ -380,6 +399,7 @@ export default function IframeCardForm(props: Props) {
               errorCode={formStatus.CARDHOLDER_NAME?.errorCode}
               errorMessage={formStatus.CARDHOLDER_NAME?.errorMessage}
               isValid={formStatus.CARDHOLDER_NAME?.isValid}
+              isTouched={touchedFields.CARDHOLDER_NAME}
               activeField={activeField}
               isAllFieldsLoaded={isAllFieldsLoaded}
             />
