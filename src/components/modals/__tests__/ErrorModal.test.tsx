@@ -234,19 +234,7 @@ const buildPaymentCategoryResponses = () => ({
   },
 });
 
-const getDialogAlert = () => {
-  const dialogs = screen
-    .getAllByRole("alert")
-    .filter((el) => el.classList.contains("MuiDialog-root"));
-
-  if (dialogs.length !== 1) {
-    throw new Error(
-      `Expected exactly 1 MuiDialog-root alert, got ${dialogs.length}`
-    );
-  }
-
-  return dialogs[0];
-};
+const getDialogAlert = () => screen.getByRole("alertdialog");
 
 describe("ErrorModal Component", () => {
   const mockOnClose = jest.fn();
@@ -452,11 +440,27 @@ describe("ErrorModal Component", () => {
     const titleElement = screen.getByText("An error occurred");
     const bodyElement = screen.getByText("Something went wrong");
     const dialog = getDialogAlert();
-    const paper = dialog.querySelector(".MuiDialog-paper");
 
     expect(titleElement).toHaveAttribute("id", "custom-title-id");
     expect(bodyElement).toHaveAttribute("id", "custom-body-id");
-    expect(paper).toHaveStyle({ backgroundColor: "red" });
+    expect(dialog).toHaveClass("MuiDialog-paper");
+    expect(dialog).toHaveStyle({ backgroundColor: "red" });
+  });
+
+  it("exposes the modal as an alertdialog labelled by its title and described by its body", () => {
+    renderModal({ titleId: "custom-title-id", bodyId: "custom-body-id" });
+
+    const dialog = getDialogAlert();
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(dialog).toHaveAttribute("aria-labelledby", "custom-title-id");
+    expect(dialog).toHaveAttribute("aria-describedby", "custom-body-id");
+    expect(dialog).toHaveAccessibleName("An error occurred");
+    expect(dialog).toHaveAccessibleDescription("Something went wrong");
+
+    const root = document.querySelector(".MuiDialog-root");
+    expect(root).not.toHaveAttribute("role", "alert");
+    expect(root).not.toHaveAttribute("aria-live");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it.each([

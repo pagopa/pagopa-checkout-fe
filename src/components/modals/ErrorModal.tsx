@@ -145,8 +145,9 @@ function ErrorModal(props: {
 
   return (
     <Dialog
-      role="alert"
       PaperProps={{
+        role: "alertdialog",
+        "aria-modal": true,
         style: {
           ...props.style,
         },
@@ -160,7 +161,8 @@ function ErrorModal(props: {
       fullWidth
       open={props.open}
       onClose={props.onClose}
-      aria-live="assertive"
+      aria-labelledby={props.titleId}
+      aria-describedby={props.bodyId}
     >
       <DialogTitle
         id={props.titleId}
