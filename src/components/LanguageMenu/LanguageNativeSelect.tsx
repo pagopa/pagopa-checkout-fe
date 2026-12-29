@@ -4,8 +4,6 @@ import { useTranslation } from "react-i18next";
 import supportedLang, { getSortedLang } from "../../translations/lang";
 import { fallbackLang } from "../../translations/i18n";
 
-// defined outside the component so the input is not remounted on every render
-// (e.g. after a language change), which would make keyboard users lose focus
 const StyledInput = styled(InputBase)(({ theme }) => ({
   "& .MuiInputBase-input": {
     padding: 0,
@@ -17,8 +15,6 @@ const StyledInput = styled(InputBase)(({ theme }) => ({
       color: "#0062C3",
     },
     "&:focus": {
-      // MUI NativeSelect sets a light grey background on focus (rgba(0,0,0,0.05)):
-      // #0073E6 on that grey has a 4.09:1 contrast ratio, below the 4.5:1 required
       backgroundColor: "transparent",
       fontWeight: "bold",
       outline: `2px solid ${theme.palette.text.primary}`,
