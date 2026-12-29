@@ -25,6 +25,7 @@ interface Translation {
     editCard: string;
     editDonation: string;
     editPsp: string;
+    amountInformationDialog: string;
     informationDialog: string;
     informationLink: string;
     languageMenu: string;

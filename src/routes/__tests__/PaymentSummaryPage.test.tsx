@@ -127,6 +127,19 @@ describe("PaymentSummaryPage", () => {
     });
   });
 
+  test("info button on the amount has an aria-label about the amount", () => {
+    const { container } = renderWithReduxProvider(
+      <MemoryRouter>
+        <PaymentSummaryPage />
+      </MemoryRouter>
+    );
+
+    expect(container.querySelector("#infoButton")).toHaveAttribute(
+      "aria-label",
+      "ariaLabels.amountInformationDialog"
+    );
+  });
+
   test("tracks page view on mount", () => {
     renderWithReduxProvider(
       <MemoryRouter>
