@@ -111,7 +111,7 @@ export default function PaymentSummaryPage() {
             }}
             onClick={handleInfoClick}
             onKeyDown={handleKeyDown}
-            aria-label={t("ariaLabels.informationDialog")}
+            aria-label={t("ariaLabels.amountInformationDialog")}
           >
             <InfoOutlinedIcon />
           </IconButton>
