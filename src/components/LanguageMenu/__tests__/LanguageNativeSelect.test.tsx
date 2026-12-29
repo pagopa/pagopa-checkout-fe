@@ -69,6 +69,18 @@ describe("LanguageNativeSelect Component", () => {
     localStorageMock.setItem.mockClear();
   });
 
+  it("keeps the same select element across re-renders so focus is not lost", () => {
+    const { rerender } = render(<LanguageNativeSelect />);
+    const selectBefore = screen.getByRole("combobox");
+    selectBefore.focus();
+
+    rerender(<LanguageNativeSelect />);
+
+    const selectAfter = screen.getByRole("combobox");
+    expect(selectAfter).toBe(selectBefore);
+    expect(document.activeElement).toBe(selectAfter);
+  });
+
   it("renders correctly with default language", () => {
     render(<LanguageNativeSelect />);
 
